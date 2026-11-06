@@ -1,9 +1,21 @@
 package br.com.farmmanagement.service;
 
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import br.com.farmmanagement.model.PregnancyDiagnosis;
+import br.com.farmmanagement.enums.StatusPregnancy;
 
 import br.com.farmmanagement.repository.PregnancyDiagnosisRepository;
 
@@ -19,7 +31,61 @@ public class PregnancyDiagnosisServiceTest {
 
     @BeforeEach
     void setUp() {
+        MockitoAnnotations.openMocks(this);
+
+        service = new PregnancyDiagnosisService(repository);
+
+        pregnancyDiagnosis = new PregnancyDiagnosis(
+            null,
+            2L, 
+            StatusPregnancy.CONFIRMED, 
+            LocalDate.of(2025, 4, 1));
+    }
+
+    @Test 
+    void shouldSavePregnancyDiagnosis() {
+        when(repository.save(pregnancyDiagnosis)).thenReturn(pregnancyDiagnosis);
+
+        PregnancyDiagnosis saved = service.save(pregnancyDiagnosis);
+
+        assertEquals(pregnancyDiagnosis, saved);
+
+        verify(repository).save(pregnancyDiagnosis);
 
     }
 
+    @Test
+    void shouldFindPregnancyDiagnosisById() {
+        Long id = 1L;
+
+        when(repository.findById(id)).thenReturn(Optional.of(pregnancyDiagnosis));
+
+        Optional<PregnancyDiagnosis> result = service.findById(id);
+
+        assertTrue(result.isPresent());
+
+        verify(repository).findById(id);
+    }
+
+    @Test
+    void shouldFindAllPregnancyDiagnosis() {
+        List<PregnancyDiagnosis> pregnancyDiagnosises = List.of(pregnancyDiagnosis);
+
+        when(repository.findAll()).thenReturn(pregnancyDiagnosises);
+
+        List<PregnancyDiagnosis> result = service.findAll();
+
+        assertEquals(pregnancyDiagnosises, result);
+        verify(repository).findAll();
+
+    }
+
+    @Test
+    void shouldDeleteById() {
+        Long id = 1L;
+
+        service.deleteById(id);
+
+        verify(repository).deleteById(id);
+    }
 }
