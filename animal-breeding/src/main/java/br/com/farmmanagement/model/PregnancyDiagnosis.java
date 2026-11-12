@@ -56,5 +56,11 @@ public class PregnancyDiagnosis {
     public LocalDate getDiagnosisDate() {
         return diagnosisDate;
     }
+    
+    public void updateData(Long breedingEventId, StatusPregnancy statusPregnancy, LocalDate diagnosisDate) {
+        this.breedingEventId = breedingEventId;
+        this.statusPregnancy = statusPregnancy;
+        this.diagnosisDate = diagnosisDate;
+    }
 
 }

@@ -88,4 +88,19 @@ public class PregnancyDiagnosisServiceTest {
 
         verify(repository).deleteById(id);
     }
+
+    @Test void shouldReturnEmptyWhenPregnancyDiagnosisNotFound() {
+        Long id = 10L;
+
+        when(repository.findById(id)).thenReturn(Optional.empty());
+
+        Optional<PregnancyDiagnosis> result = service.findById(id);
+
+        assertTrue(result.isEmpty());
+
+        verify(repository).findById(id);
+        
+    
+    }
+
 }

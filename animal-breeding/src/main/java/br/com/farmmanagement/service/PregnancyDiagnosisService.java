@@ -30,6 +30,23 @@ public class PregnancyDiagnosisService {
         return repository.findAll();
     }
 
+    public PregnancyDiagnosis update(
+        Long id,
+        PregnancyDiagnosis pregnancyDiagnosis
+    ) {
+        PregnancyDiagnosis diagnosis = repository.findById(id).orElseThrow(() -> new IllegalArgumentException("Pregnancy diagnosis not found"
+
+        ));
+
+        diagnosis.updateData(
+            pregnancyDiagnosis.getBreedingEventId(), pregnancyDiagnosis.getStatusPregnancy(), pregnancyDiagnosis.getDiagnosisDate()
+
+        );
+
+            return repository.save(diagnosis);
+        
+    }
+
     public void deleteById(Long id) {
         repository.deleteById(id);
     }
