@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+import br.com.farmmanagement.model.BreedingAnimal;
 import br.com.farmmanagement.model.BreedingEvent;
 import br.com.farmmanagement.repository.BreedingEventRepository;
 
@@ -28,6 +29,24 @@ public class BreedingEventService {
     public List<BreedingEvent> findAll() {
         return repository.findAll();
     }
+
+     public BreedingEvent update(
+        Long id,
+        BreedingEvent breedingEvent
+    ) {
+        BreedingEvent event = repository.findById(id).orElseThrow(() -> new IllegalArgumentException("Breeding event not found"
+
+        ));
+
+        event.updateData(
+            breedingEvent.getFemaleBreedingAnimalId(), event.getMaleBreedingAnimalId(), breedingEvent.getMatingType(), breedingEvent.getBreedingDate()
+
+        );
+
+            return repository.save(event);
+        
+    }
+
     public void deleteById(Long id) {
         repository.deleteById(id);
     }

@@ -59,7 +59,7 @@ public class PregnancyDiagnosisTest {
                 3L, 
                 2L, 
                 StatusPregnancy.CONFIRMED, 
-                LocalDate.of(2026, 11, 12)
+                LocalDate.now().plusDays(1)
             )
         );
     }

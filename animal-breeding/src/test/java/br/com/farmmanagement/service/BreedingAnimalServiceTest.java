@@ -78,6 +78,37 @@ public class BreedingAnimalServiceTest {
         assertEquals(animals, result);
         verify(repository).findAll();
     }
+    
+    @Test
+    void shouldUpdateBreedingAnimal() {
+        Long id = 10L;
+
+        BreedingAnimal animal = new BreedingAnimal(id, 5L, BreedingRole.FEMALE, BreedingStatus.AVAILABLE_FOR_BREEDING
+        );
+
+        when(repository.save(animal))
+        .thenReturn(animal);
+
+        when(repository.findById(id)).thenReturn(Optional.of(animal));
+
+        BreedingAnimal result = service.update(id, animal);
+
+        assertEquals(animal.getBreedingRole(), result.getBreedingRole());
+
+        assertEquals(id, result.getId());
+
+        assertEquals(animal.getBreedingStatus(),
+             result.getBreedingStatus());
+
+        assertEquals(animal.getAnimalId(),
+             result.getAnimalId());
+
+        verify(repository).findById(id);
+
+        verify(repository).save(animal);
+
+    }
+    
     @Test
     void shouldDeleteById() {
 

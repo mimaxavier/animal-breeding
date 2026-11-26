@@ -103,4 +103,38 @@ public class PregnancyDiagnosisServiceTest {
     
     }
 
-}
+    @Test
+    void shouldUpdatePregnancyDiagnosis() {
+        Long id = 10L;
+
+        PregnancyDiagnosis diagnosis = new PregnancyDiagnosis(id, 5L, StatusPregnancy.LOST, LocalDate.of(2025, 2, 1)
+        );
+
+        when(repository.save(diagnosis))
+        .thenReturn(diagnosis);
+
+        when(repository.findById(id)).thenReturn(Optional.of(diagnosis));
+
+        PregnancyDiagnosis result = service.update(id, pregnancyDiagnosis);
+
+        assertEquals(pregnancyDiagnosis.getStatusPregnancy(), result.getStatusPregnancy());
+
+        assertEquals(id, result.getId());
+
+        assertEquals(pregnancyDiagnosis.getBreedingEventId(),
+             result.getBreedingEventId());
+
+        assertEquals(pregnancyDiagnosis.getStatusPregnancy(),
+             result.getStatusPregnancy());
+
+        assertEquals(pregnancyDiagnosis.getDiagnosisDate(),
+             result.getDiagnosisDate());
+
+        verify(repository).findById(id);
+
+        verify(repository).save(diagnosis);
+
+
+    }
+
+} 

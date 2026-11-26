@@ -2,6 +2,8 @@ package br.com.farmmanagement.model;
 
 import java.time.LocalDate;
 
+import br.com.farmmanagement.enums.BreedingRole;
+import br.com.farmmanagement.enums.BreedingStatus;
 import br.com.farmmanagement.enums.MatingType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -57,4 +59,9 @@ public class BreedingEvent {
         return breedingDate;
     }
 
+    public void updateData(Long femaleBreedingAnimalId, Long maleBreedingAnimalId, MatingType matingType, LocalDate breedingDate) {
+        this.femaleBreedingAnimalId = femaleBreedingAnimalId;
+        this.maleBreedingAnimalId = maleBreedingAnimalId;
+        this.matingType = matingType;
+    }
 }

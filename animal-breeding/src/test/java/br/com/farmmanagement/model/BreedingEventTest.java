@@ -45,7 +45,7 @@ void shouldThrowExceptionWhenDateIsAfterToday() {
             3L,
             4L,
             MatingType.INSEMINATION,
-            LocalDate.of(2026, 11, 12)
+            LocalDate.now().plusDays(1)
         )
     );
 }

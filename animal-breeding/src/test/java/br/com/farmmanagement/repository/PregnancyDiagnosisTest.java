@@ -14,9 +14,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 
-import br.com.farmmanagement.enums.MatingType;
+
 import br.com.farmmanagement.enums.StatusPregnancy;
-import br.com.farmmanagement.model.BreedingEvent;
 import br.com.farmmanagement.model.PregnancyDiagnosis;
 
 public class PregnancyDiagnosisTest {

@@ -1,10 +1,14 @@
 package br.com.farmmanagement.model;
 
 import br.com.farmmanagement.enums.BreedingStatus;
+import br.com.farmmanagement.enums.StatusPregnancy;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+
+import java.time.LocalDate;
+
 import br.com.farmmanagement.enums.BreedingRole;
 
 @Entity
@@ -53,6 +57,12 @@ public class BreedingAnimal {
 
     public BreedingStatus getBreedingStatus() {
         return breedingStatus;
+    }
+
+    public void updateData(Long animalId, BreedingRole breedingRole, BreedingStatus breedingStatus) {
+        this.animalId = animalId;
+        this.breedingRole = breedingRole;
+        this.breedingStatus = breedingStatus;
     }
 
     // setters

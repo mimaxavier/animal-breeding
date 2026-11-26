@@ -15,7 +15,10 @@ import java.util.Optional;
 
 import java.time.LocalDate;
 
+import br.com.farmmanagement.enums.BreedingRole;
+import br.com.farmmanagement.enums.BreedingStatus;
 import br.com.farmmanagement.enums.MatingType;
+import br.com.farmmanagement.model.BreedingAnimal;
 import br.com.farmmanagement.model.BreedingEvent;
 import br.com.farmmanagement.repository.BreedingEventRepository;
 
@@ -82,6 +85,39 @@ public class BreedingEventServiceTest {
         verify(repository).findAll();
     }
 
+    @Test
+    void shouldUpdateBreedingEvent() {
+        Long id = 10L;
+
+        BreedingEvent event = new BreedingEvent(id, 5L, 6L, MatingType.NATURAL_COVER, LocalDate.of(2026, 5, 2)
+        );
+
+        when(repository.save(event))
+        .thenReturn(event);
+
+        when(repository.findById(id)).thenReturn(Optional.of(event));
+
+        BreedingEvent result = service.update(id, event);
+
+        assertEquals(event.getFemaleBreedingAnimalId(), result.getFemaleBreedingAnimalId());
+
+        assertEquals(id, result.getId());
+
+        assertEquals(event.getMaleBreedingAnimalId(),
+             result.getMaleBreedingAnimalId());
+
+        assertEquals(event.getMatingType(),
+             result.getMatingType());
+
+        assertEquals(event.getBreedingDate(),
+             result.getBreedingDate());
+
+        verify(repository).findById(id);
+
+        verify(repository).save(event);
+
+    }
+
     @Test 
     void shouldDeleteById(){
         
@@ -92,5 +128,7 @@ public class BreedingEventServiceTest {
         verify(repository).deleteById(id);
         
     }
+
+   
 
 }
