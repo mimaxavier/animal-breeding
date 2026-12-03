@@ -5,8 +5,11 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -15,10 +18,8 @@ import java.util.Optional;
 
 import java.time.LocalDate;
 
-import br.com.farmmanagement.enums.BreedingRole;
-import br.com.farmmanagement.enums.BreedingStatus;
+
 import br.com.farmmanagement.enums.MatingType;
-import br.com.farmmanagement.model.BreedingAnimal;
 import br.com.farmmanagement.model.BreedingEvent;
 import br.com.farmmanagement.repository.BreedingEventRepository;
 
@@ -115,6 +116,25 @@ public class BreedingEventServiceTest {
         verify(repository).findById(id);
 
         verify(repository).save(event);
+
+    }
+
+    @Test
+    void shouldNotUpdateBreedingEventWithInexistentId() {
+        Long id = 999L;
+
+// Mockito
+      when (repository.findById(id)).thenReturn(Optional.empty());
+
+// JUnit 5
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.update(id, breedingEvent);
+        });
+
+// Mockito
+        verify(repository).findById(id);
+
+        verify(repository, never()).save(any());
 
     }
 

@@ -2,8 +2,7 @@ package br.com.farmmanagement.model;
 
 import java.time.LocalDate;
 
-import br.com.farmmanagement.enums.BreedingRole;
-import br.com.farmmanagement.enums.BreedingStatus;
+
 import br.com.farmmanagement.enums.MatingType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

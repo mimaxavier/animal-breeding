@@ -8,8 +8,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.cglib.core.Local;
+
+import static org.mockito.Mockito.never;
+import static org.mockito.ArgumentMatchers.any;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -134,6 +139,25 @@ public class PregnancyDiagnosisServiceTest {
 
         verify(repository).save(diagnosis);
 
+
+    }
+
+    @Test
+    void shouldNotUpdatePregnancyDiagnosisWithInexistentId() {
+        Long id = 999L;
+
+// Mockito
+      when (repository.findById(id)).thenReturn(Optional.empty());
+
+// JUnit 5
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.update(id, pregnancyDiagnosis);
+        });
+
+// Mockito
+        verify(repository).findById(id);
+
+        verify(repository, never()).save(any());
 
     }
 

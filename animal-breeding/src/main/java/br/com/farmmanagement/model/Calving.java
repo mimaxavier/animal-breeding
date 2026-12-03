@@ -2,6 +2,8 @@ package br.com.farmmanagement.model;
 
 import java.time.LocalDate;
 
+import br.com.farmmanagement.enums.BreedingRole;
+import br.com.farmmanagement.enums.BreedingStatus;
 import br.com.farmmanagement.enums.CalvingStatus;
 import br.com.farmmanagement.enums.CalvingType;
 import jakarta.persistence.Entity;
@@ -62,5 +64,11 @@ public class Calving {
     }
     public LocalDate getCalvingDate() {
         return calvingDate;
+    }
+    public void updateData(Long pregnancyDiagnosisId, CalvingType calvingType, CalvingStatus calvingStatus, LocalDate calvingDate) {
+        this.pregnancyDiagnosisId = pregnancyDiagnosisId;
+        this.calvingType = calvingType;
+        this.calvingStatus = calvingStatus;
+        this.calvingDate = calvingDate;
     }
 }

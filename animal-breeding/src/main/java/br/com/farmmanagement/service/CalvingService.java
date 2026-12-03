@@ -29,6 +29,23 @@ public class CalvingService {
         return repository.findAll();
     }
 
+     public Calving update(
+        Long id,
+        Calving calving
+    ) {
+        Calving calvingEvent = repository.findById(id).orElseThrow(() -> new IllegalArgumentException("Calving not found"
+
+        ));
+
+        calvingEvent.updateData(
+            calving.getPregnancyDiagnosisId(), calving.getCalvingType(), calving.getCalvingStatus(), calving.getCalvingDate()
+
+        );
+
+            return repository.save(calvingEvent);
+        
+    }
+
     public void deleteById(Long id) {
         repository.deleteById(id);
     }

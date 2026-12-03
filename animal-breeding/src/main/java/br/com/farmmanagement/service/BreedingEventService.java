@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-import br.com.farmmanagement.model.BreedingAnimal;
 import br.com.farmmanagement.model.BreedingEvent;
 import br.com.farmmanagement.repository.BreedingEventRepository;
 
@@ -39,8 +38,7 @@ public class BreedingEventService {
         ));
 
         event.updateData(
-            breedingEvent.getFemaleBreedingAnimalId(), event.getMaleBreedingAnimalId(), breedingEvent.getMatingType(), breedingEvent.getBreedingDate()
-
+            breedingEvent.getFemaleBreedingAnimalId(), breedingEvent.getMaleBreedingAnimalId(), breedingEvent.getMatingType(), breedingEvent.getBreedingDate()
         );
 
             return repository.save(event);

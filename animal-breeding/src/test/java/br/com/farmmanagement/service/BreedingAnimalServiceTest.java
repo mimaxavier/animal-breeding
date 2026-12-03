@@ -5,9 +5,12 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -31,8 +34,8 @@ public class BreedingAnimalServiceTest {
             breedingAnimal = new BreedingAnimal(
             null, 
             4L, 
-            BreedingRole.FEMALE, 
-            BreedingStatus.AVAILABLE_FOR_BREEDING);
+            BreedingRole.MALE, 
+            BreedingStatus.INAVAILABLE_FOR_BREEDING);
     }
 
     @Mock
@@ -86,26 +89,47 @@ public class BreedingAnimalServiceTest {
         BreedingAnimal animal = new BreedingAnimal(id, 5L, BreedingRole.FEMALE, BreedingStatus.AVAILABLE_FOR_BREEDING
         );
 
-        when(repository.save(animal))
-        .thenReturn(animal);
-
+        // Simula a busca e a persistência 
         when(repository.findById(id)).thenReturn(Optional.of(animal));
+        when(repository.save(animal)).thenReturn(animal);
 
-        BreedingAnimal result = service.update(id, animal);
+        // Executa a atualização usando novos dados do @BeforeEach
+        BreedingAnimal result = service.update(id, breedingAnimal);
 
-        assertEquals(animal.getBreedingRole(), result.getBreedingRole());
-
+        // Verifica se preservou o ID original
         assertEquals(id, result.getId());
 
-        assertEquals(animal.getBreedingStatus(),
+        // Verifica se os novos valores foram aplicados
+        assertEquals(breedingAnimal.getAnimalId(), result.getAnimalId());
+
+        assertEquals(breedingAnimal.getBreedingRole(),
+             result.getBreedingRole());
+
+        assertEquals(breedingAnimal.getBreedingStatus(),
              result.getBreedingStatus());
 
-        assertEquals(animal.getAnimalId(),
-             result.getAnimalId());
+        // Verifica as interações com o Repository
+        verify(repository).findById(id);
+        verify(repository).save(animal);
 
+    }
+
+     @Test
+    void shouldNotUpdateBreedingAnimalWithInexistentId() {
+        Long id = 999L;
+
+// Mockito
+      when (repository.findById(id)).thenReturn(Optional.empty());
+
+// JUnit 5
+        assertThrows(IllegalArgumentException.class, () -> {
+            service.update(id, breedingAnimal);
+        });
+
+// Mockito
         verify(repository).findById(id);
 
-        verify(repository).save(animal);
+        verify(repository, never()).save(any());
 
     }
     
